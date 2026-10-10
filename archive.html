@@ -5,27 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Archive | Beckett Wen</title>
     <link rel="stylesheet" href="style.css">
+    <script src="navigation.js" defer></script>
+    <script src="charms.js" defer></script>
 </head>
 <body>
     <nav class="glass-nav">
         <div class="nav-content">
-            <a href="index.html" class="logo">Beckett Wen | Blog</a>
+            <div class="nav-left">
+                <a href="index.html" class="all-posts-link archive-home-link"><span aria-hidden="true">←</span> Back to Home</a>
+                <a href="index.html" class="logo">Beckett Wen | Blog</a>
+                <div class="nav-actions" aria-label="Main navigation">
+                    <a href="archive.html" aria-current="page">Archive</a>
+                </div>
+            </div>
+            <button type="button" class="nav-clock" id="nav-clock" aria-label="Switch to 24-hour time">Local time</button>
         </div>
     </nav>
 
     <main>
-        <section class="newsroom-container" style="padding-top: 100px;">
+        <section class="newsroom-container archive-page">
+            <header class="start-heading">
+                <h1>All posts</h1>
+                <p>Everything from the journal</p>
+            </header>
             <div class="newsroom-header">
-                <h2>Full Archive</h2>
+                <h2>Journal</h2>
             </div>
-            <div class="newsroom-grid" id="archive-grid">
+            <div class="newsroom-grid" id="archive-grid" tabindex="0" role="region" aria-label="All post tiles">
                 </div>
+            <div class="start-bottom">
+                <a href="index.html" class="all-posts-link"><span aria-hidden="true">↑</span> Back to Start</a>
+            </div>
         </section>
 
-        <section id="article-view" style="display:none; padding: 120px 20px;">
-            <div id="full-content" style="max-width: 800px; margin: 0 auto;"></div>
-            <div style="max-width: 800px; margin: 40px auto; text-align: center;">
-                <a href="archive.html" style="color: #0066cc; text-decoration: none; font-weight: 500;">← Back to Archive</a>
+        <section id="article-view" style="display:none;">
+            <div id="full-content"></div>
+            <div class="article-back">
+                <a href="archive.html">← Back to Archive</a>
             </div>
         </section>
     </main>
@@ -38,13 +54,19 @@
                 const grid = document.getElementById('archive-grid');
 
                 posts.forEach(post => {
-                    const card = document.createElement('div');
+                    const card = document.createElement('a');
                     card.className = 'newsroom-card';
-                    card.onclick = () => readFullPost(post.contentPath);
+                    card.href = post.contentPath;
+                    card.onclick = (event) => {
+                        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                        event.preventDefault();
+                        openPostTile(post.contentPath, card);
+                    };
                     card.innerHTML = `
                         <div class="card-image" style="background-image: url('${post.imagePath}')"></div>
                         <div class="card-info">
                             <span class="card-category">Journal</span>
+                            <span class="archive-author">Beckett</span>
                             <h3>${post.title}</h3>
                             <p>${post.description}</p>
                         </div>`;
@@ -53,13 +75,19 @@
             } catch (e) { console.error(e); }
         }
 
-        async function readFullPost(path) {
+        async function readFullPost(path, tile) {
             const response = await fetch(path);
+            if (!response.ok) throw new Error(`Unable to load post: ${response.status}`);
             const htmlContent = await response.text();
-            document.querySelector('.newsroom-container').style.display = 'none';
-            document.getElementById('article-view').style.display = 'block';
-            document.getElementById('full-content').innerHTML = htmlContent;
-            window.scrollTo(0,0);
+            const restoreTile = await transitionTileOpen(tile);
+            try {
+                document.querySelector('.newsroom-container').style.display = 'none';
+                document.getElementById('article-view').style.display = 'block';
+                document.getElementById('full-content').innerHTML = htmlContent;
+                window.scrollTo(0,0);
+            } finally {
+                restoreTile();
+            }
         }
 
         window.onload = loadFullArchive;

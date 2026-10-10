@@ -5,61 +5,79 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Beckett Wen | Blog</title>
     <link rel="stylesheet" href="style.css">
+    <script src="navigation.js" defer></script>
+    <script src="charms.js" defer></script>
 </head>
 <body>
 
     <nav class="glass-nav">
         <div class="nav-content">
-            <a href="index.html" class="logo">Beckett Wen | Blog</a>
+            <div class="nav-left">
+                <a href="index.html" class="logo">Beckett Wen | Blog</a>
+                <div class="nav-actions" aria-label="Main navigation">
+                    <a href="index.html" aria-current="page">Home</a>
+                    <a href="archive.html">Archive</a>
+                </div>
+            </div>
+            <button type="button" class="nav-clock" id="nav-clock" aria-label="Switch to 24-hour time">Local time</button>
         </div>
     </nav>
 
     <main>
     <div id="home-view">
-        <section class="hero">
-            <div class="hero-bg" id="hero-bg"></div>
-            <div class="hero-text">
-                <span class="label">Latest Post</span>
-                <h1 id="post-title">Loading...</h1>
-                <p id="post-desc"></p>
-                <a href="javascript:void(0)" onclick="readFullPost(currentPostPath)" class="cta">Read More ></a>
-            </div>
-        </section>
+        <div class="start-screen" tabindex="0" role="region" aria-label="Blog tile groups, scroll horizontally to explore">
+            <section class="start-group featured-group" aria-labelledby="featured-heading">
+                <div class="newsroom-header">
+                    <h2 id="featured-heading">Featured</h2>
+                </div>
+                <div class="hero" id="featured-tile">
+                    <div class="hero-bg" id="hero-bg"></div>
+                    <div class="hero-text">
+                        <span class="label">Latest Post</span>
+                        <h2 id="post-title">Loading...</h2>
+                        <p id="post-desc"></p>
+                        <button type="button" onclick="openPostTile(currentPostPath, this.closest('.hero'))" class="cta">Read More →</button>
+                    </div>
+                </div>
+            </section>
 
-        <section class="newsroom-container">
-    <div class="newsroom-header">
-        <h2>Archive</h2>
-    </div>
-    <div class="newsroom-grid" id="newsroom-grid">
+            <section class="start-group recent-group newsroom-container" aria-labelledby="recent-heading">
+                <div class="newsroom-header">
+                    <h2 id="recent-heading">Recent posts</h2>
+                </div>
+                <div class="newsroom-grid" id="newsroom-grid"></div>
+            </section>
+
+            <section class="start-group explore-group" aria-labelledby="explore-heading">
+                <div class="newsroom-header">
+                    <h2 id="explore-heading">Explore</h2>
+                </div>
+                <div class="explore-grid">
+                    <a href="archive.html" class="newsroom-card shortcut-tile archive-shortcut" data-tile-navigation>
+                        <span class="shortcut-icon" aria-hidden="true">▦</span>
+                        <span class="shortcut-caption">All posts</span>
+                    </a>
+                    <button type="button" onclick="openPostTile(currentPostPath, this)" class="newsroom-card shortcut-tile latest-shortcut">
+                        <span class="shortcut-icon" aria-hidden="true">✎</span>
+                        <span class="shortcut-caption">Read latest</span>
+                    </button>
+                </div>
+            </section>
         </div>
-    
-    <div style="text-align: center; margin-top: 50px;">
-        <a href="archive.html" class="cta" style="font-weight: 500; font-size: 20px;">See More Archive ></a>
-    </div>
-</section>
+        <div class="start-bottom">
+            <a href="archive.html" class="all-posts-link"><span aria-hidden="true">↓</span> All posts</a>
+        </div>
     </div>
 
-    <section id="article-view" style="display:none; padding: 120px 20px;">
-        <div id="full-content" style="max-width: 800px; margin: 0 auto;"></div>
-        <div style="max-width: 800px; margin: 40px auto; text-align: center;">
-            <a href="index.html" style="color: #0066cc; text-decoration: none; font-weight: 300;">← Back to Home</a>
+    <section id="article-view" style="display:none;">
+        <div id="full-content"></div>
+        <div class="article-back">
+            <a href="index.html">← Back to Home</a>
         </div>
     </section>
 </main>
 
-<footer>
-        <div class="footer-content">
-            <div class="footer-top">
-                <p>Copyright © 2026 Beckett Wen. All rights reserved.</p>
-            </div>
-            <div class="footer-bottom">
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms of Use</a>
-                <a href="#">Site Map</a>
-                <span class="location">Earth</span>
-            </div>
-        </div>
-    </footer>
+    <div class="copyright-mark">© Beckett Wen 2026, All Rights Reserved.</div>
 
     <script>
         let currentPostPath = "";
@@ -81,9 +99,14 @@ async function initBlog() {
         const previewPosts = posts.slice(0, 3); // Shows only the 3 latest
         
         previewPosts.forEach(post => {
-            const card = document.createElement('div');
+            const card = document.createElement('a');
             card.className = 'newsroom-card';
-            card.onclick = () => readFullPost(post.contentPath);
+            card.href = post.contentPath;
+            card.onclick = (event) => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                openPostTile(post.contentPath, card);
+            };
             card.innerHTML = `
                 <div class="card-image" style="background-image: url('${post.imagePath}')"></div>
                 <div class="card-info">
@@ -96,18 +119,24 @@ async function initBlog() {
     } catch (e) { console.error(e); }
 }
 
-async function readFullPost(path) {
+async function readFullPost(path, tile) {
     const response = await fetch(path);
+    if (!response.ok) throw new Error(`Unable to load post: ${response.status}`);
     const htmlContent = await response.text();
+    const restoreTile = await transitionTileOpen(tile);
 
-    // Hide the entire Home view (Hero + Newsroom)
-    document.getElementById('home-view').style.display = 'none';
-    
-    // Show the Article view and inject content
-    document.getElementById('article-view').style.display = 'block';
-    document.getElementById('full-content').innerHTML = htmlContent;
-    
-    window.scrollTo(0,0);
+    try {
+        // Hide the entire Home view (Hero + Newsroom)
+        document.getElementById('home-view').style.display = 'none';
+
+        // Show the Article view and inject content
+        document.getElementById('article-view').style.display = 'block';
+        document.getElementById('full-content').innerHTML = htmlContent;
+
+        window.scrollTo(0,0);
+    } finally {
+        restoreTile();
+    }
 }
 
 window.onload = initBlog;
