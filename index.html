@@ -3,143 +3,89 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Beckett Wen | Blog</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="navigation.js" defer></script>
-    <script src="charms.js" defer></script>
+    <meta name="description" content="The personal website of Beckett Wen: projects, interests, and things worth remembering.">
+    <title>Beckett Wen — Personal Website</title>
+    <link rel="stylesheet" href="personal.css">
 </head>
 <body>
+    <header class="site-header">
+        <a class="wordmark" href="#home" aria-label="Beckett Wen, home">BW<span>.</span></a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-    <nav class="glass-nav">
-        <div class="nav-content">
-            <div class="nav-left">
-                <a href="index.html" class="logo">Beckett Wen | Blog</a>
-                <div class="nav-actions" aria-label="Main navigation">
-                    <a href="index.html" aria-current="page">Home</a>
-                    <a href="archive.html">Archive</a>
-                </div>
+    <main id="home">
+        <section class="intro section-wrap" aria-labelledby="intro-title">
+            <p class="eyebrow"><span class="status-dot"></span> A personal corner of the internet</p>
+            <h1 id="intro-title">Hi, I’m Beckett<span class="accent">.</span></h1>
+            <p class="intro-copy">I’m interested in technology, good stories, and the little details that make things memorable. This is where I collect what I’m making, noticing, and learning.</p>
+            <a class="text-link" href="#projects">Explore what I do <span aria-hidden="true">↓</span></a>
+            <div class="intro-index" aria-hidden="true">01 / 04</div>
+        </section>
+
+        <section class="section-wrap about-section" id="about" aria-labelledby="about-title">
+            <div class="section-heading">
+                <p class="eyebrow">A little about me</p>
+                <h2 id="about-title">Designs, Effects,<br><span class="muted-heading">Codes</span></h2>
             </div>
-            <button type="button" class="nav-clock" id="nav-clock" aria-label="Switch to 24-hour time">Local time</button>
-        </div>
-    </nav>
+            <div class="about-copy">
+                <p>I’m fascinated by technology and visual effects. Few things are more rewarding than creating images that bring the physical world to life as convincingly as possible.</p>
+            </div>
+        </section>
 
-    <main>
-    <div id="home-view">
-        <div class="start-screen" tabindex="0" role="region" aria-label="Blog tile groups, scroll horizontally to explore">
-            <section class="start-group featured-group" aria-labelledby="featured-heading">
-                <div class="newsroom-header">
-                    <h2 id="featured-heading">Featured</h2>
+        <section class="projects-section" id="projects" aria-labelledby="projects-title">
+            <div class="section-wrap">
+                <div class="section-topline">
+                    <div>
+                        <p class="eyebrow">Selected work</p>
+                        <h2 id="projects-title">Things I’m building<span class="accent">.</span></h2>
+                    </div>
+                    <span class="section-count">01 — A work in progress</span>
                 </div>
-                <div class="hero" id="featured-tile">
-                    <div class="hero-bg" id="hero-bg"></div>
-                    <div class="hero-text">
-                        <span class="label">Latest Post</span>
-                        <h2 id="post-title">Loading...</h2>
-                        <p id="post-desc"></p>
-                        <button type="button" onclick="openPostTile(currentPostPath, this.closest('.hero'))" class="cta">Read More →</button>
+                <a class="project-card" href="#contact">
+                    <div class="project-art" aria-hidden="true">
+                        <span class="project-art-mark">BW</span>
+                        <span class="project-art-orbit orbit-one"></span>
+                        <span class="project-art-orbit orbit-two"></span>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-kicker">01 / Personal project</span>
+                        <h3>A home for everything</h3>
+                        <p>This website is an evolving space for the things I make, follow, and learn about.</p>
+                        <span class="project-link">A little more about me <span aria-hidden="true">↗</span></span>
+                    </div>
+                    <span class="project-arrow" aria-hidden="true">↗</span>
+                </a>
+                <p class="projects-note">More projects will find their way here as they take shape.</p>
+            </div>
+        </section>
+
+        <section class="contact-section" id="contact" aria-labelledby="contact-title">
+            <div class="section-wrap contact-inner">
+                <div>
+                    <p class="eyebrow">Elsewhere online</p>
+                    <h2 id="contact-title">Find me<br>online<span class="accent">.</span></h2>
+                </div>
+                <div class="contact-copy">
+                    <p>For inquiries, email me or visit my GitHub profile to see what I’m working on.</p>
+                    <div class="contact-actions">
+                        <a class="button-link" href="mailto:beckettatwork@icloud.com">beckettatwork@icloud.com <span aria-hidden="true">↗</span></a>
+                        <a class="button-link" href="https://github.com/BeckettWen" target="_blank" rel="noopener noreferrer">Visit GitHub <span aria-hidden="true">↗</span></a>
                     </div>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <section class="start-group recent-group newsroom-container" aria-labelledby="recent-heading">
-                <div class="newsroom-header">
-                    <h2 id="recent-heading">Recent posts</h2>
-                </div>
-                <div class="newsroom-grid" id="newsroom-grid"></div>
-            </section>
+    </main>
 
-            <section class="start-group explore-group" aria-labelledby="explore-heading">
-                <div class="newsroom-header">
-                    <h2 id="explore-heading">Explore</h2>
-                </div>
-                <div class="explore-grid">
-                    <a href="archive.html" class="newsroom-card shortcut-tile archive-shortcut" data-tile-navigation>
-                        <span class="shortcut-icon" aria-hidden="true">▦</span>
-                        <span class="shortcut-caption">All posts</span>
-                    </a>
-                    <button type="button" onclick="openPostTile(currentPostPath, this)" class="newsroom-card shortcut-tile latest-shortcut">
-                        <span class="shortcut-icon" aria-hidden="true">✎</span>
-                        <span class="shortcut-caption">Read latest</span>
-                    </button>
-                </div>
-            </section>
-        </div>
-        <div class="start-bottom">
-            <a href="archive.html" class="all-posts-link"><span aria-hidden="true">↓</span> All posts</a>
-        </div>
-    </div>
+    <footer class="site-footer">
+        <a class="wordmark footer-mark" href="#home">BW<span>.</span></a>
+        <p>Made with care by Beckett Wen</p>
+        <a href="#home">Back to top ↑</a>
+    </footer>
 
-    <section id="article-view" style="display:none;">
-        <div id="full-content"></div>
-        <div class="article-back">
-            <a href="index.html">← Back to Home</a>
-        </div>
-    </section>
-</main>
-
-    <div class="copyright-mark">© Beckett Wen 2026, All Rights Reserved.</div>
-
-    <script>
-        let currentPostPath = "";
-
-async function initBlog() {
-    try {
-        const response = await fetch('posts.json');
-        const posts = await response.json();
-        
-        // 1. Setup Hero
-        const latest = posts[0];
-        document.getElementById('post-title').innerText = latest.title;
-        document.getElementById('post-desc').innerText = latest.description;
-        document.getElementById('hero-bg').style.backgroundImage = `url('${latest.imagePath}')`;
-        currentPostPath = latest.contentPath;
-
-        // 2. Setup Newsroom (Limited to first 3 posts)
-        const grid = document.getElementById('newsroom-grid');
-        const previewPosts = posts.slice(0, 3); // Shows only the 3 latest
-        
-        previewPosts.forEach(post => {
-            const card = document.createElement('a');
-            card.className = 'newsroom-card';
-            card.href = post.contentPath;
-            card.onclick = (event) => {
-                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-                event.preventDefault();
-                openPostTile(post.contentPath, card);
-            };
-            card.innerHTML = `
-                <div class="card-image" style="background-image: url('${post.imagePath}')"></div>
-                <div class="card-info">
-                    <span class="card-category">Journal</span>
-                    <h3>${post.title}</h3>
-                    <p>${post.description}</p>
-                </div>`;
-            grid.appendChild(card);
-        });
-    } catch (e) { console.error(e); }
-}
-
-async function readFullPost(path, tile) {
-    const response = await fetch(path);
-    if (!response.ok) throw new Error(`Unable to load post: ${response.status}`);
-    const htmlContent = await response.text();
-    const restoreTile = await transitionTileOpen(tile);
-
-    try {
-        // Hide the entire Home view (Hero + Newsroom)
-        document.getElementById('home-view').style.display = 'none';
-
-        // Show the Article view and inject content
-        document.getElementById('article-view').style.display = 'block';
-        document.getElementById('full-content').innerHTML = htmlContent;
-
-        window.scrollTo(0,0);
-    } finally {
-        restoreTile();
-    }
-}
-
-window.onload = initBlog;
-    </script>
 </body>
 </html>

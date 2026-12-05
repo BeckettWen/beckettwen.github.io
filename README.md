@@ -1,2 +1,1 @@
-# My Personal Blog
-
+# Beckett Wen — Personal Website
